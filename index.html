@@ -1,0 +1,500 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>আমার হৃদয়ের স্পন্দন সোনিয়া</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: 'Hind Siliguri', 'SolaimanLipi', Arial, sans-serif;
+    background: linear-gradient(-45deg, #ff758c, #ff7eb3, #ffb3c6, #ff8fa3);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+  }
+
+  @keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .floating-hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .heart {
+    position: absolute;
+    bottom: -50px;
+    font-size: 24px;
+    animation: floatUp linear infinite;
+    opacity: 0.8;
+    filter: drop-shadow(0 4px 6px rgba(255, 42, 109, 0.3));
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0.9; }
+    100% { transform: translateY(-110vh) rotate(360deg) scale(1.3); opacity: 0; }
+  }
+
+  .card-container {
+    position: relative;
+    width: 375px;
+    height: 635px;
+    z-index: 1;
+  }
+
+  .progress-bar {
+    position: absolute;
+    top: 18px;
+    left: 25px;
+    right: 25px;
+    display: flex;
+    gap: 6px;
+    z-index: 10;
+  }
+  .progress-step {
+    flex: 1;
+    height: 4px;
+    background: rgba(255, 71, 126, 0.2);
+    border-radius: 4px;
+    transition: all 0.4s ease;
+  }
+  .progress-step.active {
+    background: #d90429;
+    box-shadow: 0 0 8px rgba(217, 4, 41, 0.5);
+  }
+
+  .slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(15px);
+    border: 2px solid rgba(255, 255, 255, 0.95);
+    border-radius: 34px;
+    box-shadow: 0 25px 55px rgba(164, 19, 60, 0.35);
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 42px 25px 25px 25px;
+    text-align: center;
+    animation: slideEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .slide.active {
+    display: flex;
+  }
+
+  @keyframes slideEnter {
+    0% { opacity: 0; transform: translateY(35px) scale(0.92); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .anim-box {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+  /* --- স্লাইড ১: কিউট টেডি বিয়ার অ্যানিমেশন --- */
+  .teddy-container {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    animation: teddyFloat 3s ease-in-out infinite;
+  }
+
+  .teddy-body {
+    position: absolute;
+    bottom: 0;
+    left: 10px;
+    width: 60px;
+    height: 50px;
+    background-color: #d39a77;
+    border-radius: 30px 30px 10px 10px;
+    box-shadow: inset 0 -5px 0 rgba(0,0,0,0.1);
+  }
+
+  .teddy-head {
+    position: absolute;
+    top: 0;
+    left: 15px;
+    width: 50px;
+    height: 45px;
+    background-color: #d39a77;
+    border-radius: 25px;
+  }
+
+  .teddy-ear-l, .teddy-ear-r {
+    position: absolute;
+    top: -8px;
+    width: 20px;
+    height: 20px;
+    background-color: #d39a77;
+    border-radius: 10px;
+  }
+  .teddy-ear-l { left: -2px; }
+  .teddy-ear-r { right: -2px; }
+
+  .teddy-eye-l, .teddy-eye-r {
+    position: absolute;
+    top: 15px;
+    width: 6px;
+    height: 6px;
+    background-color: #332211;
+    border-radius: 3px;
+    animation: blink 3s infinite;
+  }
+  .teddy-eye-l { left: 12px; }
+  .teddy-eye-r { right: 12px; }
+
+  .teddy-nose {
+    position: absolute;
+    top: 25px;
+    left: 18px;
+    width: 14px;
+    height: 10px;
+    background-color: #332211;
+    border-radius: 5px;
+  }
+
+  .teddy-heart {
+    position: absolute;
+    top: 35px;
+    left: 30px;
+    font-size: 15px;
+    animation: heartbeat 1.5s infinite;
+  }
+
+  @keyframes teddyFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes blink {
+    0%, 90%, 100% { transform: scaleY(1); }
+    95% { transform: scaleY(0.1); }
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.2); }
+  }
+
+  /* অন্যান্য স্লাইডের অ্যানিমেশন */
+  .beating-heart {
+    width: 72px; height: 72px;
+    animation: heartPulse 1.3s infinite ease-in-out;
+    filter: drop-shadow(0 8px 15px rgba(224, 30, 55, 0.45));
+  }
+  @keyframes heartPulse {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.22); }
+    30% { transform: scale(0.98); }
+    45% { transform: scale(1.18); }
+  }
+
+  .bounce-icon {
+    width: 78px; height: 78px;
+    animation: gentleBounce 2s infinite ease-in-out;
+    filter: drop-shadow(0 10px 15px rgba(255, 71, 126, 0.35));
+  }
+  @keyframes gentleBounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-10px) scale(1.05); }
+  }
+
+  .ring-shine {
+    width: 80px; height: 80px;
+    animation: ringGlow 2.5s infinite alternate ease-in-out;
+  }
+  @keyframes ringGlow {
+    0% { transform: scale(0.95) rotate(-5deg); filter: drop-shadow(0 0 8px rgba(255, 195, 0, 0.5)); }
+    100% { transform: scale(1.08) rotate(5deg); filter: drop-shadow(0 0 20px rgba(255, 71, 126, 0.8)); }
+  }
+
+  h2 {
+    color: #800f2f;
+    margin-bottom: 12px;
+    font-size: 24px;
+    font-weight: 700;
+  }
+  p {
+    color: #590d22;
+    font-size: 16px;
+    line-height: 1.65;
+    margin-bottom: 22px;
+  }
+
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 15px;
+  }
+  .img-slot {
+    width: 100%;
+    height: 132px;
+    background-color: #ffeef2;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #ff477e;
+    font-size: 13px;
+    border: 2px dashed #ff8fa3;
+    font-weight: 600;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .img-slot:hover {
+    transform: scale(1.04);
+    box-shadow: 0 8px 18px rgba(255, 71, 126, 0.25);
+  }
+  .img-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .video-slot {
+    width: 100%;
+    height: 215px;
+    background-color: #ffeef2;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #ff477e;
+    font-size: 14px;
+    border: 2px dashed #ff8fa3;
+    font-weight: 600;
+    margin-bottom: 18px;
+    overflow: hidden;
+    position: relative;
+  }
+  .video-slot iframe,
+  .video-slot video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: none;
+  }
+
+  .nav-btn {
+    padding: 12px 32px;
+    background: linear-gradient(135deg, #e01e37, #ff477e);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: inherit;
+    box-shadow: 0 8px 20px rgba(224, 30, 55, 0.35);
+    transition: all 0.25s ease;
+  }
+  .nav-btn:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 12px 25px rgba(224, 30, 55, 0.45);
+  }
+  .btn-group {
+    display: flex;
+    gap: 12px;
+    position: relative;
+    width: 100%;
+    justify-content: center;
+  }
+  .yes-btn {
+    background: linear-gradient(135deg, #2ec4b6, #20a4f3);
+    box-shadow: 0 8px 20px rgba(46, 196, 182, 0.35);
+  }
+  .no-btn {
+    background: #adb5bd;
+    box-shadow: none;
+    transition: transform 0.15s ease;
+  }
+</style>
+</head>
+<body>
+
+<div class="floating-hearts" id="heartsContainer"></div>
+
+<div class="card-container">
+  <div class="progress-bar">
+    <div class="progress-step active"></div>
+    <div class="progress-step"></div>
+    <div class="progress-step"></div>
+    <div class="progress-step"></div>
+    <div class="progress-step"></div>
+    <div class="progress-step"></div>
+  </div>
+
+  <!-- স্লাইড ১: টেডি বিয়ার অ্যানিমেশন ও সোনিয়ার নাম -->
+  <div class="slide active" id="slide1">
+    <div class="anim-box">
+      <div class="teddy-container">
+        <div class="teddy-ear-l"></div>
+        <div class="teddy-ear-r"></div>
+        <div class="teddy-head">
+          <div class="teddy-eye-l"></div>
+          <div class="teddy-eye-r"></div>
+          <div class="teddy-nose"></div>
+        </div>
+        <div class="teddy-body">
+          <div class="teddy-heart">❤️</div>
+        </div>
+      </div>
+    </div>
+    <h2>আমার অস্তিত্বের প্রতিটি কোণে তুমি, সোনিয়া</h2>
+    <p>তুমি আমার জীবনের সেই স্নিগ্ধ ভোর, যার আলোয় আমার পৃথিবী রঙিন হয়ে ওঠে। তোমার এক চিলতে হাসি আমার সব ক্লান্তি নিমেষেই ভুলিয়ে দেয়।</p>
+    <button class="nav-btn" onclick="showSlide(2)">হৃদয়ের কথা শুনুন ➔</button>
+  </div>
+
+  <!-- স্লাইড ২ -->
+  <div class="slide" id="slide2">
+    <div class="anim-box">
+      <svg class="beating-heart" viewBox="0 0 24 24" fill="url(#heartGrad)">
+        <defs>
+          <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff4d6d"/>
+            <stop offset="100%" stop-color="#c9184a"/>
+          </linearGradient>
+        </defs>
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+    </div>
+    <h2>কেন তুমিই আমার সব, সোনিয়া?</h2>
+    <p>কোটি মানুষের ভিড়েও আমার চোখ কেবল তোমাকেই খুঁজে ফেরে। তোমার মায়াবী উপস্থিতি আমার প্রতিটি সাধারণ মুহূর্তকে অসাধারণ করে তোলে।</p>
+    <button class="nav-btn" onclick="showSlide(3)">পরবর্তী পাতা ➔</button>
+  </div>
+
+  <!-- স্লাইড ৩ -->
+  <div class="slide" id="slide3">
+    <div class="anim-box">
+      <svg class="bounce-icon" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="10" fill="#ffccd5"/>
+        <path d="M12 17.5C12 17.5 7 14.2 7 10.5C7 8.8 8.3 7.5 10 7.5C11 7.5 11.7 8 12 8.6C12.3 8 13 7.5 14 7.5C15.7 7.5 17 8.8 17 10.5C17 14.2 12 17.5 12 17.5Z" fill="#e01e37"/>
+      </svg>
+    </div>
+    <h2>একটি অবুঝ প্রশ্ন, সোনিয়া</h2>
+    <p>আমি তোমাকে ঠিক যতটা গভীরভাবে ভালোবাসি, তোমার হৃদয়েও কি আমার জন্য ঠিক ততটাই ভালোবাসা জমে আছে?</p>
+    <div class="btn-group">
+      <button class="nav-btn yes-btn" onclick="showSlide(4)">হ্যাঁ, অনেক বেশি ❤️</button>
+      <button class="nav-btn no-btn" id="noBtn" onmouseover="moveNoBtn()" onclick="moveNoBtn()">না 😜</button>
+    </div>
+  </div>
+
+  <!-- স্লাইড ৪: তোমার ছবিগুলো -->
+  <div class="slide" id="slide4">
+    <h2>তোমার ছবিগুলো 📸</h2>
+    <div class="photo-grid">
+      <!-- নিচের src="" এর ভেতরে ১ম ছবির লিংক বসান -->
+      <div class="img-slot"><img src="https://lh3.googleusercontent.com/d/1Af-IOOWNHMjKDEQszZIfQd2H7kRFWtDD" alt="ছবি ১"></div>
+
+      <!-- নিচের src="" এর ভেতরে ২য় ছবির লিংক বসান -->
+      <div class="img-slot"><img src="https://lh3.googleusercontent.com/d/1KGJc1Z2yuBUPuzUQCi2Rn6wI_R3_02HV" alt="ছবি ২"></div>
+
+      <!-- নিচের src="" এর ভেতরে ৩য় ছবির লিংক বসান -->
+      <div class="img-slot"><img src="https://lh3.googleusercontent.com/d/1zbI8oTFQcsIP6x3zP9tMnvLflKMIZ01W" alt="ছবি ৩"></div>
+
+      <!-- নিচের src="" এর ভেতরে ৪র্থ ছবির লিংক বসান -->
+      <div class="img-slot"><img src="https://lh3.googleusercontent.com/d/11sS91ZcJYYL00MBGvdlEuZB7WDz1JzzL" alt="ছবি ৪"></div>
+    </div>
+    <p style="margin-bottom: 15px; font-size: 14px;">তোমার প্রতিটি হাসি, প্রতিটি অভিব্যক্তি আমার চোখে সবচেয়ে সুন্দর দৃশ্য।</p>
+    <button class="nav-btn" onclick="showSlide(5)">পরবর্তী পাতা ➔</button>
+  </div>
+
+  <!-- স্লাইড ৫: তোমার ভিডিওটা -->
+  <div class="slide" id="slide5">
+    <h2>তোমার ভিডিওটা 🎬</h2>
+    <div class="video-slot">
+      <!-- নিচের src="" এর ভেতরে ভিডিওর লিংক বসান -->
+      <iframe src="https://drive.google.com/file/d/1u29XIwkEpIwtjlND-hW_EpQxO-nB1yqv/preview" allow="autoplay"></iframe>
+    </div>
+    <p style="margin-bottom: 15px; font-size: 14px;">তোমার ভিডিওটা যখনই দেখি, মনে হয় যেন চোখের সামনে এক টুকরো ভালোবাসা ভেসে উঠল।</p>
+    <button class="nav-btn" onclick="showSlide(6)">শেষ অধ্যায় ➔</button>
+  </div>
+
+  <!-- স্লাইড ৬ -->
+  <div class="slide" id="slide6">
+    <div class="anim-box">
+      <svg class="ring-shine" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="14" r="6" stroke="#ffb703" stroke-width="2.5"/>
+        <path d="M9 7L12 3L15 7L12 10L9 7Z" fill="#48cae4"/>
+      </svg>
+    </div>
+    <h2>অনন্তকালের সঙ্গী, সোনিয়া</h2>
+    <p>জীবনের প্রতিটি বাঁকে, সুখে-দুঃখে আমি আজীবন তোমার হাতটি শক্ত করে ধরে রাখতে চাই। তুমি শুধু আমার ভালোবাসা নও, তুমি আমার সম্পূর্ণ পৃথিবী।</p>
+    <button class="nav-btn" onclick="showSlide(1)">আবার শুরু থেকে দেখুন 🔄</button>
+  </div>
+</div>
+
+<script>
+  function showSlide(slideNumber) {
+    document.querySelectorAll('.slide').forEach(slide => {
+      slide.classList.remove('active');
+    });
+    document.getElementById('slide' + slideNumber).classList.add('active');
+
+    const steps = document.querySelectorAll('.progress-step');
+    steps.forEach((step, index) => {
+      if (index < slideNumber) {
+        step.classList.add('active');
+      } else {
+        step.classList.remove('active');
+      }
+    });
+  }
+
+  function moveNoBtn() {
+    const btn = document.getElementById('noBtn');
+    const x = (Math.random() - 0.5) * 160;
+    const y = (Math.random() - 0.5) * 160;
+    btn.style.transform = `translate(${x}px, ${y}px)`;
+  }
+
+  function createHearts() {
+    const container = document.getElementById('heartsContainer');
+    const hearts = ['❤️', '💖', '💕', '🌸', '✨'];
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+      heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+      container.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 7000);
+    }, 500);
+  }
+  createHearts();
+</script>
+
+</body>
+</html>
